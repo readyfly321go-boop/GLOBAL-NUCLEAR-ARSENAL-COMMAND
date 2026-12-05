@@ -1,0 +1,1 @@
+import{j as r}from"./r3f-CwDvwiPx.js";import{Y as t}from"./index-Duq1SJnk.js";import"./three-Bh3JKQM5.js";function n({sim:a,setSim:o,lang:e,onShareCopy:i}){return r.jsx("div",{className:"page-container page-fade simulator-workspace",children:r.jsx(t,{sim:a,setSim:o,lang:e,onShareCopy:i})})}export{n as SimulatorPage};
