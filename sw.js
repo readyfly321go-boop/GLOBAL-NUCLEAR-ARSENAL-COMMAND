@@ -1,14 +1,13 @@
-const CACHE_VERSION = 'nuclear-arsenal-v1';
+const CACHE_VERSION = 'nuclear-arsenal-v2';
 const CORE_ASSETS = [
   './',
   './index.html',
-  './styles.css',
-  './data.js',
-  './app.js',
   './manifest.webmanifest',
+  './textures/earth_albedo.jpg',
+  './textures/earth_bump.jpg',
+  './textures/earth_roughness.jpg',
   './assets/icon-192.png',
   './assets/icon-512.png',
-  './assets/icbm.webp',
   './assets/icbm-thumb.webp',
   './assets/slbm-thumb.webp',
   './assets/stealth_bomber-thumb.webp',

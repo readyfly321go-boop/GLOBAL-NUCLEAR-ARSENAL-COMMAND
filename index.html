@@ -3,9 +3,6 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <script>
-const LANG = (() => { try { const q = new URLSearchParams(location.search).get('lang'); if (q === 'en' || q === 'zh') { localStorage.setItem('lang', q); return q; } const m = localStorage.getItem('lang'); if (m === 'en' || m === 'zh') return m; } catch (e) {} return /^zh/i.test(navigator.language || 'zh') ? 'zh' : 'en'; })();
-  </script>
   <title>全球核武庫資料庫｜九個擁核國家庫存、載具與當量對比（SIPRI 2026）</title>
   <meta name="description" content="依 SIPRI Yearbook 2026（2026 年 1 月估計）整理九個擁核國家的核彈頭庫存、核三位一體與載具，並提供當量與效應半徑對比模擬器。" />
   <link rel="canonical" href="https://readyfly321go-boop.github.io/GLOBAL-NUCLEAR-ARSENAL-COMMAND/" />
@@ -30,181 +27,15 @@ const LANG = (() => { try { const q = new URLSearchParams(location.search).get('
   <meta name="twitter:title" content="全球核武庫資料庫（SIPRI 2026）" />
   <meta name="twitter:description" content="九個擁核國家庫存、3D 載具圖鑑與當量效應半徑對比模擬器。" />
   <meta name="twitter:image" content="https://readyfly321go-boop.github.io/GLOBAL-NUCLEAR-ARSENAL-COMMAND/assets/og-cover.jpg" />
-  <meta name="theme-color" content="#0D1318" />
+  <meta name="theme-color" content="#060B12" />
 
-  <!-- 字體與關鍵首屏圖預載 -->
+  <!-- 字體預載 -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin />
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700;800&family=Noto+Sans+TC:wght@400;500;700;900&family=Noto+Serif+TC:wght@700;900&display=swap" />
-  <link rel="preload" as="image" href="assets/icbm.webp" fetchpriority="high" />
-
-  <link rel="stylesheet" href="styles.css" />
-  <script defer src="data.js"></script>
-  <script defer src="app.js"></script>
 </head>
 <body>
-  <header class="bar">
-    <div class="wrap">
-      <div class="brand"><svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor">
-            <circle cx="12" cy="12" r="2.2"/>
-            <path d="M12 2a10 10 0 0 1 8.66 5l-4.33 2.5A5 5 0 0 0 12 7V2zm0 20a10 10 0 0 1-8.66-5l4.33-2.5A5 5 0 0 0 12 17v5zm8.66-15A10 10 0 0 1 22 12h-5a5 5 0 0 0-.67-2.5l4.33-2.5zM3.34 17A10 10 0 0 1 2 12h5a5 5 0 0 0 .67 2.5L3.34 17z" opacity="0.85"/>
-          </svg><h1>GLOBAL NUCLEAR ARSENAL COMMAND</h1><span class="chip hide-s">SIPRI 2026 // 數據截至 2026.01</span></div>
-      <div class="bar-end">
-        <span id="ver-chip" class="chip hidden md:inline-block"></span>
-        <button id="bgm-btn" type="button" aria-pressed="false" aria-label="切換戰術情境背景音樂">🔇 音樂關</button>
-        <button id="lang-btn" type="button" aria-label="Language / 語言"></button>
-      </div>
-    </div>
-  </header>
-
-  <main class="wrap">
-    <section class="hero" aria-labelledby="dist-title">
-      <div>
-        <p class="hero-sub">全球擁核國家戰略威懾資料庫與當量對比模擬（公開估計值，僅供教育參考）</p>
-        <div class="big"><b id="hdr-stock" style="font-weight:900">~9,745</b><small>彈頭</small></div>
-        <p class="cap">軍事庫存（可用）</p>
-        <div class="pair">
-          <div><span class="k">全球總庫存(含退役)</span><span class="v" style="color:var(--amber)"><b id="hdr-total">~12,187</b> <span style="font-size:.8rem;color:var(--dim);font-weight:400">彈頭</span></span></div>
-          <div><span class="k">擁核國家數</span><span class="v" style="color:var(--cyan)">09 STATES</span></div>
-        </div>
-      </div>
-      <img class="hero-art" src="assets/icbm.webp" alt="" width="768" height="768" fetchpriority="high" decoding="async" />
-      <div class="dist">
-        <div class="dist-head"><h2 id="dist-title">全球總庫存佔比分析</h2><span>美俄兩國合計佔全球總核武庫約 <strong style="color:var(--ink)">85.8%</strong></span></div>
-        <div id="stock-bar" role="img" aria-label="全球總核武庫佔比分析：美俄合計約 85.8%" class="w-full overflow-hidden flex text-[11px] font-bold"></div>
-        <div id="stock-legend" class="flex flex-wrap gap-x-5 gap-y-1 text-xs text-[#93A3AF] font-mono-tech"></div>
-      </div>
-    </section>
-
-    <div class="notice">
-      <p><span style="color:var(--amber);font-weight:700">NOTICE //</span> 美俄 New START 條約已於 2026 年 2 月到期，目前沒有雙邊限制，也不再有官方公布的部署數據；以下皆為研究機構估計值，不確定性高。</p>
-      <details><summary>名詞說明：軍事庫存、已部署、退役有何不同？</summary>
-        <ul><li><b class="text-slate-900">已部署：</b>已裝在飛彈上或位於作戰基地的彈頭。</li><li><b class="text-slate-900">軍事庫存：</b>已部署＋集中儲存、稍作準備即可使用的彈頭。</li><li><b class="text-slate-900">總庫存：</b>軍事庫存＋已退役但尚未拆解的彈頭。</li><li><b class="text-slate-900">MIRV：</b>單枚飛彈載多枚可分別瞄準的彈頭。<b class="text-slate-900">kt／Mt：</b>千噸／百萬噸 TNT 當量。</li></ul></details>
-    </div>
-
-    <section class="sec" aria-labelledby="sel-title">
-      <h2 id="sel-title" class="sec-title">點選擁核國家檢視情報<span>數據來源：SIPRI Yearbook 2026（2026 年 1 月估計）</span></h2>
-      <div id="country-selector" class="grid grid-cols-3 sm:grid-cols-5 lg:grid-cols-9 gap-2.5"></div>
-    </section>
-
-    <section class="dossier" aria-live="polite">
-      <div class="d-head">
-        <div class="d-id">
-          <div id="detail-flag" class="flag"></div>
-          <div>
-            <div class="d-name"><h2 id="detail-name">俄羅斯</h2><span id="detail-code" class="chip">RUS</span></div>
-            <p id="detail-en">RUSSIAN FEDERATION</p>
-          </div>
-        </div>
-        <div class="stats">
-          <div class="stat"><span class="k">軍事庫存（可用）</span><span id="stat-stockpile" class="v" style="color:var(--cyan)">~4,400</span></div>
-          <div class="stat"><span class="k">總庫存(含退役)</span><span id="stat-total" class="v">~5,420</span></div>
-          <div class="stat"><span class="k">戰備已部署</span><span id="stat-deployed" class="v" style="color:var(--ember)">~1,796</span></div>
-        </div>
-      </div>
-
-      <div class="d-body">
-        <aside class="rail">
-          <div id="detail-meta" class="flex flex-wrap gap-1.5 text-xs font-mono-tech"></div>
-          <div>
-            <div class="rail-row"><h3>核三位一體投射能力</h3><span id="triad-badge" class="text-[11px] font-mono-tech px-2 py-0.5 rounded bg-[#3FD8EA]/15 text-[#3FD8EA]">完整具備</span></div>
-            <div id="triad-matrix" class="space-y-2"></div>
-          </div>
-          <div>
-            <h3>戰略態勢摘要</h3>
-            <div class="doctrine"><p id="detail-summary"></p></div>
-          </div>
-        </aside>
-
-        <div>
-          <div class="cat-head">
-            <div><h3>現役主力核彈頭與投射載具圖鑑</h3><p>點擊下方載具分類篩選器，或直接將型號代入底部「威力模擬器」</p></div>
-            <div id="type-filters" class="flex flex-wrap gap-1.5 font-mono-tech text-xs">
-              <button type="button" data-filter="all" aria-pressed="true" class="filter-btn active px-2.5 py-1 rounded border border-[#3FD8EA] bg-[#3FD8EA]/20 text-slate-900">全部載具</button>
-              <button type="button" data-filter="icbm" aria-pressed="false" class="filter-btn px-2.5 py-1 rounded border border-[#2A3743] bg-[#10171D] text-[#93A3AF] hover:text-slate-900">陸基飛彈</button>
-              <button type="button" data-filter="slbm" aria-pressed="false" class="filter-btn px-2.5 py-1 rounded border border-[#2A3743] bg-[#10171D] text-[#93A3AF] hover:text-slate-900">潛艦水下</button>
-              <button type="button" data-filter="bomber" aria-pressed="false" class="filter-btn px-2.5 py-1 rounded border border-[#2A3743] bg-[#10171D] text-[#93A3AF] hover:text-slate-900">空基投射</button>
-            </div>
-          </div>
-          <div id="weapons-grid"></div>
-        </div>
-      </div>
-    </section>
-
-    <section id="simulator-section" class="lab">
-      <div class="flex flex-wrap items-start justify-between gap-3 border-b border-[#2A3743] pb-4 mb-5">
-        <div>
-          <div class="flex items-center gap-2"><h2 class="text-lg font-black text-slate-900">核爆當量與效應半徑對比模擬器 <span class="text-xs font-mono-tech text-[#3FD8EA]">v3 · 3D</span></h2></div>
-          <p class="text-xs text-[#93A3AF] mt-1">選兩枚彈頭或拖曳自訂當量，對比火球、衝擊波與熱輻射的影響範圍（基準：廣島 15 kt；最佳爆高空爆）</p>
-        </div>
-        <div class="flex gap-2 text-xs font-mono-tech">
-          <button id="sim-swap" type="button" class="px-3 py-1.5 rounded border border-[#2A3743] bg-[#10171D] text-[#C5D0D8] hover:border-[#3FD8EA]">⇄ 對調 A／B</button>
-          <button id="sim-share" type="button" class="px-3 py-1.5 rounded border border-[#2A3743] bg-[#10171D] text-[#C5D0D8] hover:border-[#3FD8EA]">🔗 複製分享連結</button>
-          <button id="sim-reset" type="button" class="px-3 py-1.5 rounded border border-[#2A3743] bg-[#10171D] text-[#C5D0D8] hover:border-[#3FD8EA]">↺ 重設</button>
-        </div>
-      </div>
-
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
-        <div class="lg:col-span-4 space-y-4">
-          <div id="sim-card-a"></div><div id="sim-card-b"></div>
-          <div>
-            <div class="text-xs font-bold text-[#3FD8EA] font-mono-tech mb-1.5">顯示圖層</div>
-            <div id="sim-layers" class="flex flex-wrap gap-1.5 text-xs font-mono-tech"></div>
-            <div class="flex flex-wrap gap-1.5 mt-2 text-xs font-mono-tech">
-              <button id="sim-burst" type="button" class="px-2.5 py-1 rounded border"></button><button id="sim-ref" type="button" class="px-2.5 py-1 rounded border"></button><button id="sim-scale" type="button" class="px-2.5 py-1 rounded border"></button>
-            </div>
-          </div>
-        </div>
-
-        <div class="lg:col-span-8 flex flex-col items-center justify-center bg-[#10171D] border border-[#2A3743] rounded p-4 relative overflow-hidden min-h-[380px]">
-          <div class="absolute top-3 left-3 font-mono-tech text-xs text-[#93A3AF] space-y-0.5 z-10">
-            <div>RADAR SCALE: <span id="radar-scale-label" class="text-slate-900">--</span></div>
-            <div id="radar-mode-label" class="text-[#F2A154]"></div>
-          </div>
-          <div class="absolute top-3 right-3 z-10 flex gap-1.5 text-xs font-mono-tech"><button id="tab-3d" type="button" aria-pressed="true" class="px-2.5 py-1 rounded border">3D 立體</button><button id="tab-2d" type="button" aria-pressed="false" class="px-2.5 py-1 rounded border">2D 雷達</button></div>
-          <div id="view3d" class="w-full relative pt-6"><div id="sim3d-box" class="w-full h-[340px] sm:h-[420px] rounded cursor-grab focus:outline focus:outline-1 focus:outline-[#3FD8EA]/60" tabindex="0" role="img" aria-label="核爆效應半徑 3D 立體對比圖，可拖曳旋轉、滾輪縮放、方向鍵調整視角"></div><p class="text-center text-[11px] text-[#93A3AF] mt-1.5 font-mono-tech">拖曳旋轉・滾輪縮放・雙擊重設視角｜地面圓盤＝效應半徑，半球＝火球與 20 psi 範圍（示意）</p></div>
-          <div id="view2d" class="w-full flex justify-center hidden"><svg id="blast-radar-svg" viewBox="0 0 400 400" class="w-full max-w-[420px] h-auto" role="img" aria-label="兩枚核彈頭效應半徑的同心圓對比圖">
-            <g stroke="#2A3743" stroke-width="1" fill="none"><circle cx="200" cy="200" r="45" stroke-dasharray="3 3"/><circle cx="200" cy="200" r="90" stroke-dasharray="3 3"/><circle cx="200" cy="200" r="135" stroke-dasharray="3 3"/><circle cx="200" cy="200" r="180"/><line x1="200" y1="10" x2="200" y2="390"/><line x1="10" y1="200" x2="390" y2="200"/></g>
-            <defs><linearGradient id="sweepGrad" x1="0%" y1="0%" x2="100%" y2="0%"><stop offset="0%" stop-color="#3FD8EA" stop-opacity="0.18"/><stop offset="100%" stop-color="#3FD8EA" stop-opacity="0"/></linearGradient></defs>
-            <path d="M200,200 L200,20 A180,180 0 0,1 355,110 Z" fill="url(#sweepGrad)" class="radar-sweep"/>
-            <circle id="ref-ring" class="ring" cx="200" cy="200" r="0" fill="none" stroke="#93A3AF" stroke-width="1.2" stroke-dasharray="2 4"/>
-            <g id="rings-b"></g><g id="rings-a"></g>
-            <circle cx="200" cy="200" r="2.5" fill="#E8EEF1"/>
-            <text id="ring-l1" x="204" y="153" fill="#93A3AF" font-size="9" font-family="JetBrains Mono"></text><text id="ring-l2" x="204" y="108" fill="#93A3AF" font-size="9" font-family="JetBrains Mono"></text><text id="ring-l3" x="204" y="63" fill="#93A3AF" font-size="9" font-family="JetBrains Mono"></text><text id="ring-l4" x="204" y="18" fill="#93A3AF" font-size="9" font-family="JetBrains Mono"></text>
-          </svg></div>
-          <div class="flex flex-wrap justify-center gap-4 text-xs font-mono-tech mt-1"><span class="text-[#3FD8EA]">● 彈頭 A</span><span class="text-[#FF7A2B]">● 彈頭 B</span><span class="text-[#93A3AF]">┄ 廣島 5 psi 基準圈</span><span id="radar-note" class="text-[#F2A154]"></span></div>
-        </div>
-      </div>
-
-      <p id="burst-note" class="hidden mt-5 -mb-3 text-xs text-[#F2A154] bg-[#10171D] p-3 rounded border border-[#F2A154]/30 leading-relaxed"></p>
-      <div id="sim-insight" class="mt-5 text-sm text-[#E8EEF1] bg-[#10171D] border-l-2 border-[#F2A154] p-3 leading-relaxed"></div>
-      <div class="mt-4 overflow-x-auto"><table id="sim-table" class="w-full text-xs font-mono-tech"></table></div>
-      <p class="mt-4 text-xs text-[#F2A154] bg-[#10171D]/60 p-3 rounded border border-[#F2A154]/30 leading-relaxed">⚠ 簡化模型：半徑依公開的 NUKEMAP 輸出校正並以立方根（衝擊波）與 0.447 次方（熱輻射）縮放，預設為最佳爆高空爆（可切換地爆概估）、晴天、平坦地形，僅為概估；實際效應受爆高、天候、地形與建物影響。半徑只呈現部分物理效應，輻射落塵、長期健康與環境影響遠超這些範圍。本工具刻意不提供城市標定或傷亡估算。</p>
-      <a href="https://uplcm.com/4/12128613" class="sponsor ad-row ad-in" target="_blank" rel="noopener noreferrer"><span><b class="ad-tag">AD 贊助</b>喜歡這個模擬器？點擊精選推薦，支持網站免費營運</span><span class="ad-cta">前往看看 ↗</span></a>
-    </section>
-
-    <section class="sec">
-      <div class="ad-row">
-        <div><span class="ad-tag">SPONSORED · 推薦資源</span><strong>國際安全與熱門精選內容推薦</strong>本站由獨立開發者免費維護，點擊右側探索精選合作夥伴內容以支持網站持續營運。</div>
-        <a href="https://uplcm.com/4/12128613" class="sponsor ad-cta" target="_blank" rel="noopener noreferrer">立即前往探索 ↗</a>
-      </div>
-    </section>
-  </main>
-
-  <footer class="foot">
-    <p id="ver-foot" style="font-family:var(--mono);font-weight:700;color:var(--ink)"></p>
-    <p>© 2026 數據視覺化工作室 All Rights Reserved.</p>
-    <p>技術支援與授權聯繫：<a href="mailto:readyfly321go@gmail.com" style="color:var(--cyan)" class="hover:underline">readyfly321go@gmail.com</a></p>
-    <p style="font-family:var(--mono);color:var(--dim)">網站到訪人次：<span id="visit-count" style="color:var(--cyan);font-weight:700">--</span></p>
-    <p>數據來源：<a href="https://www.sipri.org/yearbook/2026" target="_blank" rel="noreferrer" style="color:var(--cyan)" class="hover:underline">SIPRI Yearbook 2026</a>（第 8 章 World nuclear forces，2026 年 1 月估計）。各國核武數量與當量多為研究機構依公開資訊推估，存在相當不確定性，僅供教育與研究參考。載具圖片為示意圖，非實物照片。</p>
-  </footer>
-
-  <div id="bottomAd" class="ad-float">
-    <div class="in">
-      <a href="https://uplcm.com/4/12128613" class="sponsor flex min-w-0 flex-1 items-center gap-2.5" target="_blank" rel="noopener noreferrer"><span class="ad-tag" style="margin:0">AD 贊助</span><span class="truncate">🔥 點擊查看熱門精選推薦｜支持全球核武庫資料庫免費營運</span></a>
-      <div class="flex shrink-0 items-center gap-2"><a href="https://uplcm.com/4/12128613" class="sponsor ad-cta" target="_blank" rel="noopener noreferrer">前往看看</a><button id="closeAd" type="button" aria-label="關閉廣告橫幅">✕</button></div>
-    </div>
-  </div>
+  <div id="root"></div>
+  <script type="module" src="/src/main.jsx"></script>
 </body>
 </html>
