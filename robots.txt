@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://readyfly321go-boop.github.io/GLOBAL-NUCLEAR-ARSENAL-COMMAND/sitemap.xml

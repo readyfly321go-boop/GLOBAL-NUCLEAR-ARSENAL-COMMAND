@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0">
+  <channel>
+    <title>GLOBAL NUCLEAR STRATEGIC ATLAS — Updates &amp; SIPRI 2026</title>
+    <link>https://readyfly321go-boop.github.io/GLOBAL-NUCLEAR-ARSENAL-COMMAND/</link>
+    <description>Global nuclear warhead stockpiles, delivery systems, and nuclear science educational updates based on SIPRI Yearbook 2026.</description>
+    <language>zh-Hant</language>
+    <lastBuildDate>Thu, 10 Dec 2026 00:00:00 +0800</lastBuildDate>
+    <item>
+      <title>v2.0.0 — Global Nuclear Strategic Atlas Platform Release</title>
+      <link>https://readyfly321go-boop.github.io/GLOBAL-NUCLEAR-ARSENAL-COMMAND/?page=methodology</link>
+      <pubDate>Thu, 10 Dec 2026 00:00:00 +0800</pubDate>
+      <description>Unified version v2.0.0, per-state SIPRI/FAS source citations, 1200x630 PNG comparison export, educational articles &amp; quiz, and trilingual (zh/en/ja) support.</description>
+    </item>
+    <item>
+      <title>v1.2.0 — SIPRI Yearbook 2026 Baseline (Jan 2026 Estimates)</title>
+      <link>https://readyfly321go-boop.github.io/GLOBAL-NUCLEAR-ARSENAL-COMMAND/?page=overview</link>
+      <pubDate>Sat, 28 Nov 2026 00:00:00 +0800</pubDate>
+      <description>Updated 9-state nuclear stockpile estimates (~12,187 total warheads) and New START February 2026 expiration context.</description>
+    </item>
+  </channel>
+</rss>
